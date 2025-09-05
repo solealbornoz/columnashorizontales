@@ -1,75 +1,71 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
-
-import { HelloWave } from '@/components/HelloWave';
-import ParallaxScrollView from '@/components/ParallaxScrollView';
-import { ThemedText } from '@/components/ThemedText';
-import { ThemedView } from '@/components/ThemedView';
+import React from 'react';
+import { StyleSheet, Text, View } from 'react-native';
 
 export default function HomeScreen() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+    <View style={styles.container}>
+      {/* Caja azul */}
+      <View style={[styles.box, styles.blueBox]}>
+        <Text style={styles.blueText}>
+          BIENVENIDOS A DESARROLLO DE APLICATIVOS MOVILES...
+        </Text>
+      </View>
+      {/* Caja amarilla */}
+      <View style={[styles.box, styles.yellowBox]}>
+        <Text style={styles.yellowText}>
+          <Text style={{ fontStyle: 'italic', fontWeight: 'bold', color: 'red' }}>
+            Bienvenidos a desarrollo de aplicativos moviles...
+          </Text>
+        </Text>
+      </View>
+      {/* Caja verde */}
+      <View style={[styles.box, styles.greenBox]}>
+        <Text style={styles.greenText}>
+          Bienvenidos a desarrollo de aplicativos moviles...
+        </Text>
+      </View>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
+  container: {
+    flex: 1,
+    backgroundColor: '#fff',
+    padding: 4,
+    justifyContent: 'center',
+  },
+  box: {
+    flex: 1,
+    marginVertical: 4,
+    borderRadius: 10,
+    justifyContent: 'center',
     alignItems: 'center',
-    gap: 8,
+    borderWidth: 2,
+    borderColor: '#000',
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+  blueBox: {
+    backgroundColor: 'blue',
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  yellowBox: {
+    backgroundColor: 'yellow',
+  },
+  greenBox: {
+    backgroundColor: 'yellowgreen',
+  },
+  blueText: {
+    color: 'white',
+    fontSize: 14,
+    textAlign: 'center',
+  },
+  yellowText: {
+    fontSize: 14,
+    textAlign: 'center',
+  },
+  greenText: {
+    color: '#bada55',
+    fontSize: 14,
+    textAlign: 'center',
+    opacity: 0.7,
   },
 });
